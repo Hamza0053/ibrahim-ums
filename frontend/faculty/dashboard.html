@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Portal — UMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="portal-layout">
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="sidebar-brand-title">UMS Portal</div>
+                    <div class="sidebar-brand-sub">Faculty</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section-label">Teaching</div>
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="#" data-section="section-dashboard">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                    Dashboard
+                </a>
+                <a class="nav-link" href="#" data-section="section-courses">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    My Courses
+                </a>
+                <a class="nav-link" href="#" data-section="section-attendance">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                    Attendance
+                </a>
+                <a class="nav-link" href="#" data-section="section-marks">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    Marks Management
+                </a>
+                <a class="nav-link" href="#" data-section="section-timetable">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    Teaching Timetable
+                </a>
+                <a class="nav-link" href="#" data-section="section-notices">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    Notice Board
+                </a>
+            </nav>
+
+            <div class="sidebar-section-label">Account</div>
+            <nav class="nav flex-column pb-3">
+                <a class="nav-link" href="#" data-section="section-change-password">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Change Password
+                </a>
+            </nav>
+        </aside>
+
+        <div class="main-content">
+            <header class="top-navbar d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <button id="sidebarToggle" class="btn btn-outline-secondary btn-sm d-md-none">Menu</button>
+                    <h6 id="topSectionTitle" class="mb-0 fw-semibold">Dashboard</h6>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div id="navUserAvatar" class="user-avatar">FA</div>
+                        <div class="lh-sm d-none d-sm-block">
+                            <div id="navUserName" class="small fw-semibold">Loading...</div>
+                            <span id="navUserRole" class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.65rem;">FACULTY</span>
+                        </div>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-outline-danger btn-sm">Logout</button>
+                </div>
+            </header>
+
+            <main class="content-area">
+                <div id="facultyGlobalAlert"></div>
+
+                <!-- 5A: Dashboard -->
+                <section id="section-dashboard" class="portal-section">
+                    <div class="mb-4">
+                        <h4 class="fw-bold mb-1">Faculty Dashboard</h4>
+                        <p class="text-muted small mb-0">Overview of your assigned courses this semester.</p>
+                    </div>
+                    <div class="row g-3 mb-4" id="facultyDashboardCards"></div>
+                </section>
+
+                <!-- 5B: My Courses -->
+                <section id="section-courses" class="portal-section d-none">
+                    <div class="mb-3">
+                        <h4 class="fw-bold mb-0">My Assigned Courses</h4>
+                        <p class="text-muted small mb-0">Select a course to view its enrolled students.</p>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Title</th>
+                                        <th>Credits</th>
+                                        <th>Department</th>
+                                        <th>Enrolled</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="facultyCoursesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="courseStudentsCard" class="card d-none">
+                        <div class="card-header bg-white fw-semibold" id="courseStudentsHeader">Enrolled Students</div>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Name</th>
+                                        <th>Department</th>
+                                        <th>Degree / Sem</th>
+                                        <th>Email</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="courseStudentsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5C: Attendance -->
+                <section id="section-attendance" class="portal-section d-none">
+                    <div class="mb-3">
+                        <h4 class="fw-bold mb-0">Attendance Management</h4>
+                        <p class="text-muted small mb-0">Mark daily attendance or edit previous attendance records.</p>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row g-2 align-items-end">
+                                <div class="col-md-5">
+                                    <label class="form-label small fw-medium mb-1">Assigned Course</label>
+                                    <select id="attCourseSelect" class="form-select form-select-sm"></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-medium mb-1">Date</label>
+                                    <input type="date" id="attDateInput" class="form-control form-control-sm">
+                                </div>
+                                <div class="col-md-3">
+                                    <button id="loadAttBtn" class="btn btn-primary btn-sm w-100">Load Students</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="attMarkCard" class="card mb-3 d-none">
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                            <span class="fw-semibold" id="attMarkTitle">Mark Attendance</span>
+                            <button id="saveAttBtn" class="btn btn-success btn-sm">Save Attendance</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Student Name</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attStudentsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header bg-white fw-semibold">Attendance History</div>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Present</th>
+                                        <th>Absent</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attHistoryBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5D: Marks -->
+                <section id="section-marks" class="portal-section d-none">
+                    <div class="mb-3">
+                        <h4 class="fw-bold mb-0">Marks Management</h4>
+                        <p class="text-muted small mb-0">Enter Quiz (15), Midterm (35), and Final (50) marks. Total and grades are calculated automatically.</p>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row g-2 align-items-end">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-medium mb-1">Select Assigned Course</label>
+                                    <select id="marksCourseSelect" class="form-select form-select-sm"></select>
+                                </div>
+                                <div class="col-md-3">
+                                    <button id="loadMarksBtn" class="btn btn-primary btn-sm w-100">Load Marks</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="marksCard" class="card d-none">
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                            <span class="fw-semibold" id="marksCardTitle">Student Marks</span>
+                            <button id="saveMarksBtn" class="btn btn-success btn-sm">Save All Marks</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Student Name</th>
+                                        <th style="width: 110px;">Quiz (15)</th>
+                                        <th style="width: 120px;">Midterm (35)</th>
+                                        <th style="width: 110px;">Final (50)</th>
+                                        <th>Total (100)</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="marksTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5E: Timetable -->
+                <section id="section-timetable" class="portal-section d-none">
+                    <div class="mb-3">
+                        <h4 class="fw-bold mb-0">Teaching Timetable</h4>
+                        <p class="text-muted small mb-0">Your weekly class schedule.</p>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Day</th>
+                                        <th>Time</th>
+                                        <th>Course</th>
+                                        <th>Classroom</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="facultyTimetableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5F: Notices -->
+                <section id="section-notices" class="portal-section d-none">
+                    <div class="mb-3">
+                        <h4 class="fw-bold mb-0">Notice Board</h4>
+                        <p class="text-muted small mb-0">Publish announcements for students and view campus notices.</p>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header bg-white fw-semibold">Publish Notice</div>
+                        <div class="card-body">
+                            <form id="facultyNoticeForm">
+                                <div class="mb-2">
+                                    <label class="form-label small fw-medium">Title</label>
+                                    <input type="text" id="noticeTitle" class="form-control form-control-sm" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-medium">Description</label>
+                                    <textarea id="noticeDescription" class="form-control form-control-sm" rows="3" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm">Publish Notice</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div id="facultyNoticesList" class="d-flex flex-column gap-2"></div>
+                </section>
+
+                <!-- Change Password -->
+                <section id="section-change-password" class="portal-section d-none">
+                    <h4 class="fw-bold mb-3">Change Password</h4>
+                    <div class="card" style="max-width: 480px;">
+                        <div class="card-body p-4">
+                            <div id="passwordAlert"></div>
+                            <form id="changePasswordForm">
+                                <div class="mb-3">
+                                    <label for="currentPassword" class="form-label small fw-medium">Current Password</label>
+                                    <input type="password" class="form-control" id="currentPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="newPassword" class="form-label small fw-medium">New Password</label>
+                                    <input type="password" class="form-control" id="newPassword" minlength="6" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label small fw-medium">Confirm New Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword" minlength="6" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Update Password</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/faculty.js"></script>
+</body>
+</html>
