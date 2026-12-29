@@ -82,33 +82,6 @@ router.get('/courses', (req, res) => {
     res.json({ courses });
 });
 
-// GET /api/student/timetable
-router.get('/timetable', (req, res) => {
-    const student = getStudentByUserId(req.session.user.id);
-    if (!student) return res.status(404).json({ error: 'Student profile not found.' });
-
-    const timetable = db.prepare(`
-        SELECT tt.id, c.course_code, c.title AS course_title,
-               t.name AS teacher_name, tt.day_of_week,
-               tt.start_time, tt.end_time, tt.classroom
-        FROM enrollments e
-        JOIN timetable tt ON e.course_id = tt.course_id
-        JOIN courses c ON tt.course_id = c.id
-        JOIN teachers t ON tt.teacher_id = t.id
-        WHERE e.student_id = ?
-        ORDER BY CASE tt.day_of_week
-            WHEN 'Monday' THEN 1
-            WHEN 'Tuesday' THEN 2
-            WHEN 'Wednesday' THEN 3
-            WHEN 'Thursday' THEN 4
-            WHEN 'Friday' THEN 5
-            WHEN 'Saturday' THEN 6
-            ELSE 7 END, tt.start_time ASC
-    `).all(student.id);
-
-    res.json({ timetable });
-});
-
 // GET /api/student/attendance
 router.get('/attendance', (req, res) => {
     const student = getStudentByUserId(req.session.user.id);

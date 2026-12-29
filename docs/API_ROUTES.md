@@ -61,14 +61,6 @@ All API routes return JSON. Protected routes require an active session (`401 Una
 | POST | `/api/admin/enrollments` | Enroll student in course (rejects duplicates) |
 | DELETE | `/api/admin/enrollments/:id` | Remove enrollment |
 
-### Timetable
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/admin/timetable` | List all timetable entries with course & teacher names |
-| POST | `/api/admin/timetable` | Create timetable entry |
-| PUT | `/api/admin/timetable/:id` | Update timetable entry |
-| DELETE | `/api/admin/timetable/:id` | Delete timetable entry |
-
 ---
 
 ## 3. Faculty Routes (`/api/faculty`) — Role: `faculty`
@@ -83,7 +75,6 @@ All API routes return JSON. Protected routes require an active session (`401 Una
 | POST | `/api/faculty/attendance` | Save or update attendance records for a course and date |
 | GET | `/api/faculty/marks/:courseId` | Get enrolled students and their marks for an assigned course |
 | POST | `/api/faculty/marks` | Save or update marks (validates max 15/35/50, computes total & grade) |
-| GET | `/api/faculty/timetable` | View teaching timetable for logged-in faculty member |
 
 ---
 
@@ -96,7 +87,6 @@ All API routes return JSON. Protected routes require an active session (`401 Una
 | GET | `/api/student/dashboard` | Summary: enrolled courses count, attendance %, recent notices |
 | GET | `/api/student/profile` | Logged-in student's personal profile |
 | GET | `/api/student/courses` | Enrolled courses with instructor names |
-| GET | `/api/student/timetable` | Weekly timetable for enrolled courses |
 | GET | `/api/student/attendance` | Attendance records and overall/course-wise percentage |
 | GET | `/api/student/results` | Quiz, midterm, final, total marks, and grades for enrolled courses |
 

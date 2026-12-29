@@ -5,49 +5,93 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In — University Management System</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="/css/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/main.css" rel="stylesheet">
+    <link href="/css/components.css" rel="stylesheet">
+    <link href="/css/forms.css" rel="stylesheet">
 </head>
 <body>
-    <div class="login-wrapper">
-        <div class="card shadow-sm login-card">
-            <div class="card-body p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <div class="login-emblem mb-3">
-                        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                        </svg>
+    <div class="login-split">
+        <!-- Left Section: Campus Image & University Branding -->
+        <section class="login-hero">
+            <div class="login-hero-content">
+                <div class="login-hero-brand">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    <span>University Management System</span>
+                </div>
+            </div>
+
+            <div class="login-hero-content login-hero-body my-auto py-4">
+                <h1 class="login-hero-title">Welcome to Your Academic Portal</h1>
+                <p class="login-hero-desc">
+                    A centralized platform to access academic information, manage university activities, and stay connected with your educational journey.
+                </p>
+                <div class="login-highlights">
+                    <div class="login-highlight-item">
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                        <span>Academic Management</span>
                     </div>
-                    <h4 class="fw-bold mb-1">University Management System</h4>
-                    <p class="text-muted small mb-0">Sign in to your academic portal</p>
+                    <div class="login-highlight-item">
+                        <i class="bi bi-person-vcard-fill"></i>
+                        <span>Student Portal</span>
+                    </div>
+                    <div class="login-highlight-item">
+                        <i class="bi bi-easel2-fill"></i>
+                        <span>Faculty Portal</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-hero-footer">
+                Empowering education through technology.
+            </div>
+        </section>
+
+        <!-- Right Section: Login Form -->
+        <section class="login-panel">
+            <div class="login-form-box">
+                <div class="text-center mb-4">
+                    <img src="/assets/images/logo%20(1).png" alt="University Logo" class="login-logo mb-3">
+                    <h2 class="fw-bold fs-3 mb-1">Welcome Back</h2>
+                    <p class="text-muted small mb-0">Sign in to access your academic portal.</p>
                 </div>
 
                 <div id="loginAlert"></div>
 
                 <form id="loginForm">
                     <div class="mb-3">
-                        <label for="username" class="form-label fw-medium small">Username</label>
-                        <input type="text" class="form-control" id="username" placeholder="Enter your username" required autocomplete="username">
-                    </div>
-                    <div class="mb-4">
-                        <label for="password" class="form-label fw-medium small">Password</label>
+                        <label for="username" class="form-label">Username</label>
                         <div class="input-group">
-                            <input type="password" class="form-control" id="password" placeholder="Enter your password" required autocomplete="current-password">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control py-2" id="username" placeholder="Enter your username." required autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control py-2" id="password" placeholder="Enter your password." required autocomplete="current-password">
                             <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn" aria-label="Show password">Show</button>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100 fw-semibold py-2">Sign In</button>
+
+                    <button type="submit" id="signInBtn" class="btn btn-primary w-100 fw-semibold py-2">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                    </button>
                 </form>
 
                 <div class="text-center mt-4 pt-3 border-top">
                     <p class="text-muted small mb-0">Authorized students, faculty, and staff only.</p>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/common.js"></script>
-    <script src="/js/login.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/ui.js"></script>
+    <script defer src="/js/auth.js"></script>
+    <script defer src="/js/login.js"></script>
 </body>
 </html>

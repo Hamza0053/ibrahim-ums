@@ -1,0 +1,58 @@
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+}
+
+.page-subtitle {
+    font-size: 0.875rem;
+    color: var(--ums-muted);
+    margin-bottom: 0;
+}
+
+.card {
+    background-color: var(--ums-card);
+    border: 1px solid var(--ums-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.card-header {
+    background-color: var(--ums-card);
+    border-bottom: 1px solid var(--ums-border);
+    padding: 0.9rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: var(--ums-primary);
+    border-color: var(--ums-primary);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--ums-primary-dark);
+    border-color: var(--ums-primary-dark);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--ums-muted);
+}
+
+.empty-state i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+}

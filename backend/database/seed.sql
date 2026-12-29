@@ -51,13 +51,6 @@ INSERT INTO enrollments (student_id, course_id) VALUES
 (4, 3), (4, 1),
 (5, 3), (5, 2);
 
--- Timetable Records
-INSERT INTO timetable (course_id, teacher_id, day_of_week, start_time, end_time, classroom) VALUES
-(1, 1, 'Monday', '09:00', '10:30', 'CS-101'),
-(2, 2, 'Tuesday', '11:00', '12:30', 'CS-102'),
-(3, 3, 'Wednesday', '09:00', '10:30', 'SE-201'),
-(4, 1, 'Thursday', '14:00', '15:30', 'CS-103');
-
 -- Sample Attendance
 INSERT INTO attendance (student_id, course_id, attendance_date, status, marked_by) VALUES
 (1, 1, '2026-10-05', 'Present', 1),

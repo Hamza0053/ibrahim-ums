@@ -1,0 +1,26 @@
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #F8FAFC;
+    color: var(--ums-muted);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--ums-border);
+    padding: 0.8rem 1rem;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 0.8rem 1rem;
+    border-color: #F1F5F9;
+    font-size: 0.875rem;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #F8FAFC;
+}

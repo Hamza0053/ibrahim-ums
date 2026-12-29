@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — UMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/main.css" rel="stylesheet">
+    <link href="/css/layout.css" rel="stylesheet">
+    <link href="/css/components.css" rel="stylesheet">
+    <link href="/css/dashboard.css" rel="stylesheet">
+    <link href="/css/tables.css" rel="stylesheet">
+</head>
+<body>
+    <div class="portal-layout">
+        <aside id="sidebar" class="sidebar"></aside>
+        <div class="main-content">
+            <header id="topHeader" class="top-navbar d-flex justify-content-between align-items-center gap-3"></header>
+            <main class="content-area">
+                <div id="pageAlert"></div>
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Welcome back, Admin</h1>
+                        <p class="page-subtitle">Here is an overview of your university records and recent activity.</p>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="stat-label">Total Students</div>
+                                    <div id="statStudents" class="stat-value mt-1">0</div>
+                                </div>
+                                <div class="stat-icon stat-icon-primary"><i class="bi bi-people"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="stat-label">Total Teachers</div>
+                                    <div id="statTeachers" class="stat-value mt-1">0</div>
+                                </div>
+                                <div class="stat-icon stat-icon-success"><i class="bi bi-person-badge"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="stat-label">Departments</div>
+                                    <div id="statDepartments" class="stat-value mt-1">0</div>
+                                </div>
+                                <div class="stat-icon stat-icon-warning"><i class="bi bi-building"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="stat-label">Total Courses</div>
+                                    <div id="statCourses" class="stat-value mt-1">0</div>
+                                </div>
+                                <div class="stat-icon stat-icon-info"><i class="bi bi-book"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-lg-7">
+                        <div class="card h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-people me-2 text-primary"></i>Recent Students</span>
+                                <a class="btn btn-link btn-sm text-decoration-none p-0" href="/pages/admin/students.html">View all</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Roll No</th>
+                                            <th>Name</th>
+                                            <th>Department</th>
+                                            <th>Semester</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentStudentsBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 d-flex flex-column gap-3">
+                        <div class="card">
+                            <div class="card-header"><i class="bi bi-lightning-charge me-2 text-warning"></i>Quick Actions</div>
+                            <div class="card-body d-flex flex-wrap gap-2">
+                                <a class="btn btn-outline-primary btn-sm" href="/pages/admin/students.html"><i class="bi bi-people me-1"></i>Manage Students</a>
+                                <a class="btn btn-outline-primary btn-sm" href="/pages/admin/teachers.html"><i class="bi bi-person-badge me-1"></i>Manage Teachers</a>
+                                <a class="btn btn-outline-primary btn-sm" href="/pages/admin/courses.html"><i class="bi bi-book me-1"></i>Manage Courses</a>
+                                <a class="btn btn-outline-secondary btn-sm" href="/pages/admin/enrollments.html"><i class="bi bi-person-plus me-1"></i>Enroll Student</a>
+                                <a class="btn btn-outline-secondary btn-sm" href="/pages/admin/notices.html"><i class="bi bi-megaphone me-1"></i>Publish Notice</a>
+                            </div>
+                        </div>
+
+                        <div class="card flex-grow-1">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-megaphone me-2 text-primary"></i>Recent Notices</span>
+                                <a class="btn btn-link btn-sm text-decoration-none p-0" href="/pages/admin/notices.html">View all</a>
+                            </div>
+                            <div class="card-body" id="dashRecentNotices"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/ui.js"></script>
+    <script defer src="/js/sidebar.js"></script>
+    <script defer src="/js/header.js"></script>
+    <script defer src="/js/auth.js"></script>
+    <script defer src="/js/admin/dashboard.js"></script>
+</body>
+</html>

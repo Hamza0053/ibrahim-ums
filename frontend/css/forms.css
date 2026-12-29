@@ -1,0 +1,17 @@
+.form-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ums-text);
+    margin-bottom: 0.35rem;
+}
+
+.form-control, .form-select {
+    border-color: var(--ums-border);
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--ums-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results — Student Portal — UMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/main.css" rel="stylesheet">
+    <link href="/css/layout.css" rel="stylesheet">
+    <link href="/css/components.css" rel="stylesheet">
+    <link href="/css/tables.css" rel="stylesheet">
+</head>
+<body>
+    <div class="portal-layout">
+        <aside id="sidebar" class="sidebar"></aside>
+        <div class="main-content">
+            <header id="topHeader" class="top-navbar d-flex justify-content-between align-items-center gap-3"></header>
+            <main class="content-area">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">My Results</h1>
+                        <p class="page-subtitle">Assessment marks and final grades for your enrolled courses.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Title</th>
+                                    <th>Quiz (15)</th>
+                                    <th>Midterm (35)</th>
+                                    <th>Final (50)</th>
+                                    <th>Total (100)</th>
+                                    <th>Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stuResultsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/ui.js"></script>
+    <script defer src="/js/sidebar.js"></script>
+    <script defer src="/js/header.js"></script>
+    <script defer src="/js/auth.js"></script>
+    <script defer src="/js/student/results.js"></script>
+</body>
+</html>

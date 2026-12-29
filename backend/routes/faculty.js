@@ -212,28 +212,4 @@ router.post('/marks', (req, res) => {
     res.json({ message: 'Marks and grades saved successfully.' });
 });
 
-// GET /api/faculty/timetable (Phase 5E)
-router.get('/timetable', (req, res) => {
-    const teacher = getTeacherByUserId(req.session.user.id);
-    if (!teacher) return res.status(404).json({ error: 'Faculty profile not found.' });
-
-    const timetable = db.prepare(`
-        SELECT tt.id, c.course_code, c.title AS course_title,
-               tt.day_of_week, tt.start_time, tt.end_time, tt.classroom
-        FROM timetable tt
-        JOIN courses c ON tt.course_id = c.id
-        WHERE tt.teacher_id = ?
-        ORDER BY CASE tt.day_of_week
-            WHEN 'Monday' THEN 1
-            WHEN 'Tuesday' THEN 2
-            WHEN 'Wednesday' THEN 3
-            WHEN 'Thursday' THEN 4
-            WHEN 'Friday' THEN 5
-            WHEN 'Saturday' THEN 6
-            ELSE 7 END, tt.start_time ASC
-    `).all(teacher.id);
-
-    res.json({ timetable });
-});
-
 module.exports = router;

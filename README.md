@@ -17,7 +17,6 @@ A simple, functional, beginner-friendly web-based University Management System b
 - Department management (CRUD with referential integrity protection)
 - Course management (CRUD, department and teacher assignment)
 - Course enrollment (enroll, view, remove, duplicate prevention)
-- Timetable management (CRUD)
 - Notice management (publish, view, delete)
 - Change password
 
@@ -26,13 +25,12 @@ A simple, functional, beginner-friendly web-based University Management System b
 - View assigned courses and enrolled students
 - Attendance management (mark Present/Absent, view history, edit records)
 - Marks management (Quiz max 15, Midterm max 35, Final max 50, automatic total & grade calculation)
-- Teaching timetable
 - Notice board (publish and view notices)
 - Change password
 
 ### Student
 - Dashboard (enrolled courses count, overall attendance percentage, recent notices)
-- My Profile, My Courses, My Timetable, My Attendance (records + percentage), My Results (Quiz, Midterm, Final, Total, Grade)
+- My Profile, My Courses, My Attendance (records + percentage), My Results (Quiz, Midterm, Final, Total, Grade)
 - Notice Board (view notices)
 - Change password
 
@@ -108,10 +106,28 @@ ums/
 │   └── utils/grading.js
 ├── frontend/
 │   ├── index.html
-│   ├── css/style.css
+│   ├── css/
+│   │   ├── main.css
+│   │   ├── layout.css
+│   │   ├── components.css
+│   │   ├── dashboard.css
+│   │   ├── forms.css
+│   │   └── tables.css
 │   ├── js/
-│   ├── admin/dashboard.html
-│   ├── faculty/dashboard.html
-│   └── student/dashboard.html
+│   │   ├── api.js
+│   │   ├── auth.js
+│   │   ├── sidebar.js
+│   │   ├── header.js
+│   │   ├── ui.js
+│   │   ├── login.js
+│   │   ├── change-password.js
+│   │   ├── admin/
+│   │   ├── faculty/
+│   │   └── student/
+│   └── pages/
+│       ├── change-password.html
+│       ├── admin/
+│       ├── faculty/
+│       └── student/
 └── docs/
 ```
